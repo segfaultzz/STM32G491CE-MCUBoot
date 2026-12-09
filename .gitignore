@@ -3,3 +3,5 @@ mx.scratch
 !.settings
 .vscode
 .settings
+# MCUboot private signing key (keep secret)
+Bootloader/keys/*.pem

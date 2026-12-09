@@ -1,8 +1,8 @@
-#include "flash_area_backend.h"
+#include "flash_map_backend/flash_map_backend.h"
 #include "stm32g491xx.h"
 #include "stm32g4xx_hal.h"
 #include "stm32g4xx_hal_flash.h"
-#include "sysflash.h"
+#include "sysflash/sysflash.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -180,6 +180,20 @@ int flash_area_get_sectors(int fa_id, uint32_t *count,
     sectors[i].fs_size = FLASH_PAGE_SIZE;
   }
   *count = num_pages;
+  return 0;
+}
+
+/*
+ * Find the sector (flash page) that contains offset off inside the area.
+ * fs_off is relative to the area start. Returns 0, or -1 if off is outside.
+ */
+int flash_area_get_sector(const struct flash_area *area, uint32_t off,
+                          struct flash_sector *sector) {
+  if (off >= area->fa_size)
+    return -1;
+
+  sector->fs_off = (off / FLASH_PAGE_SIZE) * FLASH_PAGE_SIZE;
+  sector->fs_size = FLASH_PAGE_SIZE;
   return 0;
 }
 
